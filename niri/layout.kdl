@@ -343,6 +343,12 @@ blur {
 }
 
 debug {
+  // Render on the RTX 4090 (the monitor is plugged into it). The BIOS marks the
+  // AMD iGPU as boot VGA, so niri otherwise renders there and copies every frame
+  // across to NVIDIA — that cross-GPU path triggered NVRM gpu_vaspace assertions
+  // and driver deadlocks (noctalia/niri stuck in D state). by-path because the
+  // renderD128/129 numbering swaps between boots.
+  render-drm-device "/dev/dri/by-path/pci-0000:01:00.0-render"
   // Allows notification actions and window activation from Noctalia.
   honor-xdg-activation-with-invalid-serial
 //   wait-for-frame-completion-before-queueing

@@ -19,8 +19,8 @@ SOURCE=1         # temperature source: temp1 = SYSTIN ("Motherboard" in the UEFI
 # chip's pwm_floor doesn't stick on this board, so it can't be the safety net).
 # Measured start-from-standstill duty: fan1/fan4 25 %, fan6 35 %; fan3 never
 # drops below ~600 rpm. So 35 % is the lowest point that keeps all four running.
-TEMPS=(37 40 43 45)
-DUTIES=(35 50 100 100)
+TEMPS=(37 38 39 40)
+DUTIES=(35 50 75 100)
 
 log() { echo "$*" | systemd-cat -t case-fans; }
 

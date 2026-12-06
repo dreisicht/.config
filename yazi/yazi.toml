@@ -54,6 +54,7 @@ reveal = [
   { run = "termux-open %d1", desc = "Reveal", for = "android" },
   { run = "clear; exiftool %s1; echo 'Press enter to exit'; read _", desc = "Show EXIF", for = "unix", block = true },
 ]
+hex = [{ run = "xxd -R always %s1 | less -R", desc = "Hex dump", for = "unix", block = true }]
 extract = [{ run = "ya pub extract --list %s", desc = "Extract here" }]
 download = [
   { run = "ya emit download --open %S", desc = "Download and open" },
@@ -112,6 +113,11 @@ rules = [
   { mime = "trash/**", use = [
     "open",
     "trash",
+  ] },
+  # Binaries (xdg-open has no handler for these and falls back to the browser)
+  { mime = "application/{octet-stream,x-executable,x-pie-executable,x-sharedlib,x-object,x-core,x-dosexec,x-mach-binary}", use = [
+    "hex",
+    "reveal",
   ] },
   # Fallback
   { url = "*", use = [
@@ -174,16 +180,16 @@ preloaders = [
   { mime = "trash/**", run = "trash" },
 ]
 prepend_previewers = [
-  { url = "*.blend", run = "blender-preview" },
-  { url = "*.blend1", run = "blender-preview" },
+  { url = "*.blend", run = "blender-thumb" },
+  { url = "*.blend1", run = "blender-thumb" },
   { url = "*.md", run = 'faster-piper --rely-on-preloader' },
   { url = "*.tar*", run = 'faster-piper --rely-on-preloader --format=url' },
   { url = "*.txt.gz", run = 'faster-piper --rely-on-preloader' },
   # { url = "*/", run = 'faster-piper -- eza -TL=2 --color=always --icons=always --group-directories-first --no-quotes "$1"' },
 ]
 prepend_preloaders = [
-  { url = "*.blend", run = "blender-preview" },
-  { url = "*.blend1", run = "blender-preview" },
+  { url = "*.blend", run = "blender-thumb" },
+  { url = "*.blend1", run = "blender-thumb" },
   { url = "*.md", run = 'faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dracula -- "$1"' },
   { url = "*.tar*", run = 'faster-piper -- tar tf "$1"' },
   { url = "*.txt.gz", run = 'faster-piper -- gzip -dc "$1"' },

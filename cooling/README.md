@@ -16,7 +16,7 @@ loads (and after a CMOS reset / BIOS update until the next boot).
 - Case fans: SYSTIN was the only board sensor that rose and fell with GPU heat
   in the case (≈3 °C between idle and a 350 W GPU load). AUXTIN0–3/5 didn't
   move at all; CPUTIN also jumps with CPU load. Because SYSTIN moves so little,
-  the curve is narrow: 35 % up to 37 °C, 50 % at 40 °C, 100 % at 43 °C.
+  the curve is narrow: 35 % up to 37 °C, then 50 / 75 / 100 % at 38 / 39 / 40 °C.
 - Minimum 35 %: measured from standstill, fan1/fan4 start at 25 %, fan6 only
   at 35 %, fan3 never drops below ~600 rpm. The chip's `pwm_floor` doesn't
   stick on this board, so the lowest curve point is the only floor.
