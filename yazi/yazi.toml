@@ -115,7 +115,7 @@ rules = [
     "trash",
   ] },
   # Binaries (xdg-open has no handler for these and falls back to the browser)
-  { mime = "application/{octet-stream,x-executable,x-pie-executable,x-sharedlib,x-object,x-core,x-dosexec,x-mach-binary}", use = [
+  { mime = "application/{octet-stream,executable,pie-executable,sharedlib,object,coredump,core,dosexec,mach-binary,x-executable,x-pie-executable,x-sharedlib,x-object,x-coredump,x-core,x-dosexec,x-mach-binary,microsoft.portable-executable,vnd.microsoft.portable-executable}", use = [
     "hex",
     "reveal",
   ] },

@@ -16,3 +16,8 @@ source "${zsh_path}widgets_fzf.zsh"
 source "${zsh_path}widgets_eh.zsh"
 source "${zsh_path}fzf.zsh"
 source "${zsh_path}icloud.zsh"
+
+# direnv: hook only if installed (keep last so it wraps other prompt hooks)
+if (( $+commands[direnv] )); then
+  eval "$(direnv hook zsh)"
+fi
