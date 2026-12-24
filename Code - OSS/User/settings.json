@@ -19,7 +19,7 @@
         "editor.defaultFormatter": "vscode.json-language-features"
     },
     "[markdown]": {
-        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+        "editor.defaultFormatter": "charliermarsh.ruff"
     },
     "[python]": {
         "diffEditor.ignoreTrimWhitespace": false,

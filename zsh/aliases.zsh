@@ -13,6 +13,7 @@ alias co=code
 alias x=xdg-open
 alias j=just
 alias g=git
+alias dircp='rsync -aHAX --info=progress2 '
 
 export BEAM_DIR="../.worktrees"
 
