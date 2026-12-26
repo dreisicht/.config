@@ -1,7 +1,8 @@
 # Aliases
 alias l='eza --icons -a -s=modified -r'
 alias ll='eza --icons -a -l --git --git-repos-no-status'
-alias t='eza --icons -T'
+alias lt='eza --icons -T'
+alias t=tx  # tandem, see tandem.zsh
 alias vim='nvim'
 alias -- -="cd -"
 alias i=ipython
